@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Clash Royale</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            font-family: Orbitron, sans-serif;
+            background: linear-gradient(120deg, #0b0f19, #111a33);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* 🌟 Animated Neon Grid Background */
+        .bg {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(45deg, rgba(31, 107, 255, 0.1) 25%, transparent 25%) -50px 0,
+                linear-gradient(45deg, rgba(31, 107, 255, 0.1) 25%, transparent 25%) 0 -50px,
+                linear-gradient(45deg, rgba(31, 107, 255, 0.1) 25%, transparent 25%),
+                linear-gradient(45deg, rgba(31, 107, 255, 0.1) 25%, transparent 25%);
+            background-size: 100px 100px;
+            animation: moveGrid 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveGrid {
+            0% {
+                background-position: 0 0, 0 0, 0 0, 0 0;
+            }
+
+            100% {
+                background-position: 100px 100px, 100px 100px, 100px 100px, 100px 100px;
+            }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            color: #1f6bff;
+            text-shadow: 0 0 20px #1f6bff, 0 0 50px #ff004f;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #ccc;
+            margin-top: 10px;
+        }
+
+        .section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 24px;
+            background: rgba(31, 107, 255, 0.05);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(31, 107, 255, 0.6);
+        }
+
+        .section h2 {
+            color: #ffcc00;
+        }
+
+        .download-btn {
+            display: block;
+            width: 260px;
+            margin: 50px auto;
+            padding: 16px;
+            background: linear-gradient(45deg, #1f6bff, #ff004f);
+            color: black;
+            font-weight: 800;
+            text-align: center;
+            border-radius: 40px;
+            text-decoration: none;
+            box-shadow: 0 0 35px #1f6bff;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg"></div>
+
+    <div class="hero">
+        <h1>CLASH ROYALE</h1>
+
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Clash Royale is a real-time multiplayer strategy game where players collect cards, build decks, and battle
+            opponents to win trophies and crowns.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Why This Game is Special</h2>
+        <ul>
+            <li>Real-time multiplayer duels</li>
+            <li>Collect and upgrade cards</li>
+            <li>Join clans and participate in clan wars</li>
+            <li>Global leaderboards and events</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 4.1 or higher</li>
+            <li>1GB RAM minimum</li>
+            <li>500MB free storage</li>
+            <li>Internet connection required</li>
+        </ul>
+    </div>
+
+    <a class="download-btn" href="https://play.google.com/store/apps/details?id=com.supercell.clashroyale"
+        target="_blank">
+        Download Now
+    </a>
+
+</body>
+
+</html>

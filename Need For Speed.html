@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Need For Speed</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            background: #040406;
+            overflow-x: hidden;
+        }
+
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(90deg, transparent 0%, rgba(255, 0, 0, 0.18) 50%, transparent 100%),
+                repeating-linear-gradient(90deg,
+                    transparent 0 40px,
+                    rgba(255, 255, 255, 0.12) 40px 44px);
+            background-size: 400px 100%, 80px 100%;
+            animation: roadMove 1.2s linear infinite;
+            z-index: -2;
+        }
+
+        @keyframes roadMove {
+            to {
+                background-position: 400px 0, 80px 0;
+            }
+        }
+
+        .glow {
+            position: fixed;
+            bottom: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120%;
+            height: 260px;
+            background: radial-gradient(circle at center, rgba(255, 0, 0, 0.35), transparent 70%);
+            filter: blur(40px);
+            animation: glowPulse 4s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes glowPulse {
+            50% {
+                opacity: 0.6;
+            }
+        }
+
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            color: #ff1a1a;
+            text-shadow:
+                0 0 20px #ff1a1a,
+                0 0 60px rgba(255, 0, 0, 0.8);
+        }
+
+
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 28px;
+            background: rgba(255, 0, 0, 0.07);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 0, 0, 0.25);
+            backdrop-filter: blur(10px);
+            transition: 0.4s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow:
+                0 0 35px rgba(255, 0, 0, 0.6),
+                0 0 70px rgba(255, 0, 0, 0.4);
+            background: rgba(255, 0, 0, 0.11);
+        }
+
+        .section h2 {
+            color: #ff5555;
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px #ff1a1a;
+        }
+
+        .section ul {
+            padding-left: 20px;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+
+        .cars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .car {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .car h3 {
+            color: #ff3333;
+            margin-bottom: 6px;
+        }
+
+
+        .download-btn {
+            display: block;
+            width: 270px;
+            margin: 60px auto;
+            padding: 16px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: black;
+            text-decoration: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff1a1a, #ff8080);
+            box-shadow:
+                0 0 30px rgba(255, 0, 0, 0.9),
+                0 0 60px rgba(255, 0, 0, 0.6);
+            transition: 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.08);
+            box-shadow:
+                0 0 50px rgba(255, 0, 0, 1),
+                0 0 100px rgba(255, 0, 0, 0.8);
+        }
+
+
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 44px
+            }
+
+            .section {
+                margin: 25px 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg"></div>
+    <div class="glow"></div>
+
+
+    <div class="hero">
+        <h1>NEED FOR SPEED</h1>
+    </div>
+
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Need For Speed ek legendary racing game hai jisme high-speed street races,
+            police chases aur fully customized supercars ka thrill milta hai.
+        </p>
+    </div>
+
+
+    <div class="section">
+        <h2>Why This Game is Special</h2>
+        <ul>
+            <li>Ultra-fast arcade racing</li>
+            <li>Police chase & open street races</li>
+            <li>Car customization & tuning</li>
+            <li>Real-world licensed cars</li>
+        </ul>
+    </div>
+
+
+    <div class="section">
+        <h2>Car Categories</h2>
+        <div class="cars">
+            <div class="car">
+                <h3>Supercars</h3>
+                <p>Extreme speed & luxury performance.</p>
+            </div>
+            <div class="car">
+                <h3>Muscle Cars</h3>
+                <p>Raw power & classic racing feel.</p>
+            </div>
+            <div class="car">
+                <h3>Sports Cars</h3>
+                <p>Perfect balance of speed & control.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Career Mode</li>
+            <li>Street Racing</li>
+            <li>Police Chase Mode</li>
+            <li>Online Multiplayer</li>
+        </ul>
+    </div>
+
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 8.0 or higher</li>
+            <li>3GB RAM minimum</li>
+            <li>3GB free storage</li>
+            <li>Stable internet for online races</li>
+        </ul>
+    </div>
+
+
+    <a class="download-btn" href="https://play.google.com/store/apps/details?id=com.ea.game.nfs14_row" target="_blank">
+        Download Now
+    </a>
+
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resident Evil 4 | Survival Horror Experience</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="icon" href="tangoline logo.png">
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Orbitron, sans-serif;
+            background: #050000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* HORROR BACKGROUND */
+        .bg {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 30%, rgba(0, 255, 0, 0.15), transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 0, 0, 0.20), transparent 50%),
+                linear-gradient(120deg, #000000, #120000);
+            z-index: -1;
+            animation: fearGlow 18s ease-in-out infinite;
+        }
+
+        @keyframes fearGlow {
+            50% {
+                filter: hue-rotate(15deg) brightness(0.9);
+            }
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 110px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 66px;
+            color: #00ff66;
+            text-shadow: 0 0 20px #00ff66, 0 0 60px #ff0000;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        /* SECTIONS */
+        .section {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 100, 0.25);
+            backdrop-filter: blur(10px);
+            transition: .4s;
+        }
+
+        .section:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 0 45px rgba(255, 0, 0, 0.4);
+        }
+
+        .section h2 {
+            color: #ff2e2e;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* BUTTON */
+        .download-btn {
+            display: block;
+            width: 290px;
+            margin: 50px auto;
+            padding: 16px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+            background: linear-gradient(45deg, #00ff66, #ff0000);
+            border-radius: 40px;
+            text-decoration: none;
+            box-shadow: 0 0 35px #ff0000;
+            transition: .3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 90px #00ff66;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px) {
+            .hero h1 {
+                font-size: 44px;
+            }
+
+            .section {
+                margin: 20px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .download-btn {
+                width: 90%;
+                font-size: 16px;
+            }
+
+            li,
+            p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg"></div>
+
+    <div class="hero">
+        <h1>Resident Evil 4</h1>
+        <p>Survival Horror | Fear • Fight • Survive</p>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Resident Evil 4 is a legendary survival horror game where you face infected enemies,
+            terrifying creatures, and fight to rescue the president’s daughter in a dark village.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Why This Game is Special</h2>
+        <ul>
+            <li>Intense survival horror gameplay</li>
+            <li>Dark atmospheric environments</li>
+            <li>Smart enemy AI and combat system</li>
+            <li>Iconic storyline and characters</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Story Campaign</li>
+            <li>Mercenaries Mode</li>
+            <li>New Game+</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Windows / Console</li>
+            <li>8GB RAM minimum</li>
+            <li>Dedicated GPU recommended</li>
+            <li>50GB Storage</li>
+        </ul>
+    </div>
+
+    <a class="download-btn" href="https://www.residentevil.com/re4/" target="_blank">
+        Play Now
+    </a>
+
+</body>
+
+</html>

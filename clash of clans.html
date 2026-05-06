@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Clash of Clans</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            background: #070b12;
+            overflow-x: hidden;
+        }
+
+        /* 🛡️ WAR BANNER BACKGROUND */
+        .bg {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(135deg, rgba(255, 215, 0, 0.12), transparent 60%),
+                linear-gradient(-135deg, rgba(255, 80, 80, 0.12), transparent 60%);
+            animation: bannerMove 18s ease-in-out infinite;
+            z-index: -2;
+        }
+
+        @keyframes bannerMove {
+            0% {
+                transform: translate(0, 0)
+            }
+
+            50% {
+                transform: translate(-4%, -6%)
+            }
+
+            100% {
+                transform: translate(0, 0)
+            }
+        }
+
+        /* ⚔️ FLOATING SHIELDS */
+        .shield {
+            position: fixed;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 215, 0, 0.6);
+            animation: float 10s ease-in-out infinite;
+            opacity: .4;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            50% {
+                transform: translateY(-120px) scale(1.1)
+            }
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 110px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 62px;
+            font-weight: 800;
+            color: #ffd700;
+            text-shadow:
+                0 0 20px #ffd700,
+                0 0 50px rgba(255, 215, 0, .8);
+        }
+
+        /* SECTION */
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 28px;
+            background: rgba(255, 215, 0, 0.07);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(10px);
+            transition: .4s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow:
+                0 0 35px rgba(255, 215, 0, .6),
+                0 0 70px rgba(255, 80, 80, .4);
+            background: rgba(255, 215, 0, 0.12);
+        }
+
+        .section h2 {
+            color: #ffcf33;
+            text-shadow: 0 0 10px #ffcf33;
+        }
+
+        /* TROOPS GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, .45);
+            border: 1px solid rgba(255, 215, 0, .3);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card h3 {
+            color: #ffd700;
+            margin-bottom: 6px
+        }
+
+        /* BUTTON */
+        .download-btn {
+            display: block;
+            width: 280px;
+            margin: 60px auto;
+            padding: 16px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ffd700, #ff7b00);
+            box-shadow:
+                0 0 30px rgba(255, 215, 0, .9),
+                0 0 70px rgba(255, 123, 0, .6);
+            transition: .3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.08);
+            box-shadow:
+                0 0 60px rgba(255, 215, 0, 1),
+                0 0 120px rgba(255, 123, 0, .9);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 44px
+            }
+
+            .section {
+                margin: 25px 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg"></div>
+
+    <!-- FLOATING SHIELDS -->
+    <div class="shield" style="top:20%;left:10%;animation-duration:12s"></div>
+    <div class="shield" style="top:60%;left:80%;animation-duration:14s"></div>
+    <div class="shield" style="top:40%;left:50%;animation-duration:16s"></div>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>CLASH OF CLANS</h1>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Clash of Clans is a world-famous strategy game where you build your village,
+            train powerful troops, and battle against players from around the world
+            in epic clan wars.
+        </p>
+    </div>
+
+
+    <!-- WHY SPECIAL -->
+    <div class="section">
+        <h2>Why This Game is Special</h2>
+        <ul>
+            <li>Strategic village building</li>
+            <li>Real-time clan wars</li>
+            <li>Global multiplayer battles</li>
+            <li>Regular updates & events</li>
+        </ul>
+    </div>
+
+    <!-- TROOPS -->
+    <div class="section">
+        <h2>Main Troops</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Barbarian</h3>
+                <p>Strong melee warrior.</p>
+            </div>
+            <div class="card">
+                <h3>Archer</h3>
+                <p>Long-range damage dealer.</p>
+            </div>
+            <div class="card">
+                <h3>Dragon</h3>
+                <p>High-damage flying unit.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODES -->
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Village Battles</li>
+            <li>Clan Wars</li>
+            <li>Builder Base</li>
+            <li>Clan Games</li>
+        </ul>
+    </div>
+
+    <!-- REQUIREMENTS -->
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 5.0 or higher</li>
+            <li>2GB RAM minimum</li>
+            <li>1.5GB free storage</li>
+            <li>Internet connection required</li>
+        </ul>
+    </div>
+
+    <a class="download-btn" href="https://play.google.com/store/apps/details?id=com.supercell.clashofclans"
+        target="_blank">
+        Download Now
+    </a>
+
+</body>
+
+</html>

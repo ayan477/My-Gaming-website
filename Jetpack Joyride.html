@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Jetpack Joyride</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background: #0a0a0a;
+        }
+
+        /* ANIMATED BACKGROUND - JETPACK STREAKS */
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(90deg, #ff004f, #00f7ff, #ff004f);
+            background-size: 600% 600%;
+            animation: bgAnimation 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes bgAnimation {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: #ff004f;
+            text-shadow: 0 0 20px #ff004f;
+        }
+
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+            background: rgba(255, 0, 79, 0.08);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 0, 79, 0.35);
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+
+        .section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(255, 0, 79, 0.7);
+        }
+
+        .section h2 {
+            color: #00f7ff;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: block;
+            width: 260px;
+            margin: 50px auto;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: black;
+            text-decoration: none;
+            border-radius: 40px;
+            background: linear-gradient(45deg, #ff004f, #00f7ff);
+            box-shadow: 0 0 30px #ff004f;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 55px #00f7ff;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg"></div>
+
+    <div class="hero">
+        <h1>Jetpack Joyride</h1>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Jetpack Joyride is an endless runner game where players control Barry Steakfries
+            as he steals experimental jetpacks, dodging obstacles and collecting coins for points.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Why Jetpack Joyride?</h2>
+        <ul>
+            <li>Fast-paced endless action</li>
+            <li>Multiple jetpacks and power-ups</li>
+            <li>Easy to play but hard to master</li>
+            <li>Fun visuals and quirky obstacles</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Endless Mode</li>
+            <li>Mission-based Challenges</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 5.0 or higher</li>
+            <li>Minimum 1GB RAM</li>
+            <li>100MB available storage</li>
+        </ul>
+    </div>
+
+    <a class="download-btn" href="https://play.google.com/store/apps/details?id=com.halfbrick.jetpackjoyride"
+        target="_blank">
+        Download Now
+    </a>
+</body>
+
+</html>

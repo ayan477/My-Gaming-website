@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Temple Run 2</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            background: #06110d;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* SWIRLING JUNGLE BACKGROUND */
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, #14532d 0%, #04110a 80%);
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(45deg, #22c55e, #4ade80);
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: leafFall linear infinite;
+        }
+
+        @keyframes leafFall {
+            0% {
+                transform: translateY(-50px) translateX(0) rotate(0deg) scale(0.5);
+            }
+
+            50% {
+                transform: translateY(50vh) translateX(50px) rotate(180deg) scale(1);
+            }
+
+            100% {
+                transform: translateY(100vh) translateX(-50px) rotate(360deg) scale(0.5);
+            }
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px 40px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            font-weight: 700;
+            color: #22c55e;
+            text-shadow: 0 0 20px #22c55e, 0 0 50px #16a34a;
+        }
+
+        /* CONTENT CARDS */
+
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 25px;
+            background: rgba(34, 197, 94, 0.08);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            transition: 0.4s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow:
+                0 0 30px rgba(34, 197, 94, 0.7),
+                0 0 60px rgba(22, 163, 74, 0.4);
+            background: rgba(34, 197, 94, 0.12);
+        }
+
+        .section h2 {
+            color: #4ade80;
+            text-shadow: 0 0 10px #4ade80;
+        }
+
+        /* DOWNLOAD BUTTON */
+
+        .download-btn {
+            display: block;
+            width: 260px;
+            margin: 50px auto;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            border-radius: 40px;
+            background: linear-gradient(45deg, #22c55e, #16a34a);
+            box-shadow: 0 0 30px #22c55e;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 0 55px #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg" id="bg"></div>
+
+    <div class="hero">
+        <h1>Temple Run 2</h1>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Temple Run 2 brings bigger maps, improved graphics, new powers, and thrilling endless running gameplay.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Why This Game is Special</h2>
+        <ul>
+            <li>Beautiful jungle and mountain maps</li>
+            <li>Exciting power-ups and boosters</li>
+            <li>Unlockable heroes and abilities</li>
+            <li>Smooth and fast endless running action</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 5.0 or higher</li>
+            <li>2GB RAM minimum</li>
+            <li>250MB free storage</li>
+        </ul>
+    </div>
+
+    <a class="download-btn" href="https://play.google.com/store/apps/details?id=com.imangi.templerun2" target="_blank">
+        Download Temple Run 2
+    </a>
+
+    <script>
+        const bg = document.getElementById('bg');
+        const totalLeaves = 50;
+
+        for (let i = 0; i < totalLeaves; i++) {
+            let leaf = document.createElement('div');
+            leaf.className = 'leaf';
+            leaf.style.left = Math.random() * window.innerWidth + 'px';
+            leaf.style.top = Math.random() * window.innerHeight + 'px';
+            leaf.style.width = leaf.style.height = (8 + Math.random() * 8) + 'px';
+            leaf.style.animationDuration = (6 + Math.random() * 8) + 's';
+            bg.appendChild(leaf);
+        }
+    </script>
+
+</body>
+
+</html>

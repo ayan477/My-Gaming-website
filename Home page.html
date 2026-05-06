@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Tangoline INC | Gaming Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="tangoline logo.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(circle at top, #0a0f2c 0%, #02030a 100%);
+            color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* BACKGROUND EFFECT */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(0, 247, 255, 0.10), transparent 25%),
+                radial-gradient(circle at 80% 30%, rgba(255, 0, 79, 0.10), transparent 25%);
+            z-index: -3;
+        }
+
+        /* PARTICLES */
+
+        .particles {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .particles::before,
+        .particles::after {
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            filter: blur(100px);
+            animation: moveGlow 12s linear infinite alternate;
+        }
+
+        .particles::before {
+            background: rgba(0, 247, 255, 0.08);
+            top: -200px;
+            left: -200px;
+        }
+
+        .particles::after {
+            background: rgba(255, 0, 79, 0.08);
+            right: -200px;
+            bottom: -200px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        @keyframes moveGlow {
+            from {
+                transform: translateY(-30px) translateX(0px);
+            }
+
+            to {
+                transform: translateY(40px) translateX(40px);
+            }
+        }
+
+        /* NAVBAR */
+
+        nav {
+            width: 100%;
+            padding: 10px 5%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(14px);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-box img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
+
+        .logo-box h1 {
+            color: #00f7ff;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input {
+            width: 250px;
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(0, 247, 255, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-box input:focus {
+            border-color: #00f7ff;
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+        }
+
+        .search-box button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #00f7ff, #ff004f);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.6);
+        }
+
+        /* NAV LINKS */
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff004f;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h2 {
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            color: #00f7ff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+
+            animation: glowText 2s infinite alternate;
+        }
+
+        @keyframes glowText {
+            from {
+                text-shadow: 0 0 10px rgba(0, 247, 255, 0.5);
+            }
+
+            to {
+                text-shadow: 0 0 30px rgba(0, 247, 255, 1);
+            }
+        }
+
+        .hero span {
+            color: #ff004f;
+        }
+
+        .hero p {
+            max-width: 760px;
+            margin: auto;
+            line-height: 1.9;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        /* HERO BUTTONS */
+
+        .hero-buttons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons a {
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(45deg, #00f7ff, #0084ff);
+            color: white;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(0, 247, 255, 0.8);
+        }
+
+        .btn-secondary-custom {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary-custom:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* SECTION */
+
+        section {
+            padding: 80px 5%;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #00f7ff;
+            position: relative;
+        }
+
+        section h2::after {
+            content: "";
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, #00f7ff, #ff004f);
+
+            position: absolute;
+            left: 50%;
+            bottom: -12px;
+            transform: translateX(-50%);
+            border-radius: 50px;
+        }
+
+        /* GAMES */
+
+        .games {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        /* CARD */
+
+        .card {
+            min-height: 230px;
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            transition: 0.35s ease;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, #00f7ff, #ff004f) border-box;
+            opacity: 0;
+            transition: 0.4s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.4);
+        }
+
+        .card a {
+            width: 100%;
+            height: 100%;
+            padding: 35px 20px;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            text-decoration: none;
+            color: white;
+
+            position: relative;
+            z-index: 1;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+
+        .card:hover h3 {
+            color: #00f7ff;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 28px 20px;
+            text-align: center;
+            background: linear-gradient(to right, #050816, #0b1029);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* SCROLLBAR */
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #050816;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#00f7ff, #ff004f);
+            border-radius: 20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 992px) {
+
+            nav {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .search-box {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .search-box input {
+                width: 100%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .hero {
+                min-height: 80vh;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons a {
+                width: 220px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .games {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .logo-box h1 {
+                font-size: 1rem;
+            }
+        }
+
+        .about-section {
+            padding: 100px 5%;
+        }
+
+        .about-container {
+            max-width: 1100px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-box {
+            margin-top: 40px;
+            padding: 40px;
+            border-radius: 25px;
+
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            box-shadow: 0 0 30px rgba(0, 247, 255, 0.15);
+
+            text-align: left;
+            line-height: 1.9;
+        }
+
+        .about-box p {
+            margin-bottom: 18px;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .about-section h2 span {
+            color: #ff004f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PARTICLES -->
+
+    <div class="particles"></div>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo-box">
+            <img src="tangoline logo.png" alt="Tangoline Logo">
+            <h1>TANGOLINE INC</h1>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search games...">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="contact page.html">Contact</a>
+
+        </div>
+
+
+    </nav>
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h2>WELCOME TO <span>TANGOLINE INC</span></h2>
+
+            <p>
+                Your ultimate gaming hub for PC, Mobile & Console games.
+                Explore battle royale, racing, strategy and adventure games
+                in one futuristic gaming arena.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#games" class="btn-primary-custom">Explore Games</a>
+                <a href="contact page.html" class="btn-secondary-custom">Contact Us</a>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="about-section">
+
+        <div class="about-container">
+
+            <h2>ABOUT <span>TANGOLINE INC</span></h2>
+
+            <div class="about-box">
+
+                <p>
+                    Welcome to Tangoline INC Gaming Hub, a platform for gamers who want everything in one place. We are
+                    not a website. We are a complete gaming universe. Players from over the world can explore, discover
+                    and enjoy popular and trending games on mobile, PC and console.
+                </p>
+
+                <p>
+                    The idea behind Tangoline INC is simple: to create a gaming experience where users can easily access
+                    hundreds of games. Today gamers struggle to find information downloads or guidance about their
+                    favorite games. That's where Tangoline INC comes in. We organize everything in a fast and visually
+                    attractive interface. This way you can focus on gaming, not searching
+                </p>
+
+                <p>
+                    Our platform has action games, adventure games, racing games and more. You can find titles like PUBG
+                    Mobile, Free Fire, Minecraft and Call of Duty Mobile. We also have masterpieces like GTA 5 Fortnite,
+                    Valorant and Red Dead Redemption 2. All in one place.
+                </p>
+
+                <p>
+                    Gaming is not just entertainment; it's a culture, a profession and a career for millions. At
+                    Tangoline INC we understand this. Our mission is to support gamers at every level. Whether you're a
+                    beginner or a pro.
+
+
+                </p>
+
+                <p>
+                    We believe every gamer has a style. Some enjoy paced battle royale action while others prefer calm
+                    creative worlds. That's why we have categories of games.
+
+
+                </p>
+
+                <p>
+                    We also want to provide an experience on all devices. Our website is optimized for phones, tablets
+                    and desktop computers. We use design techniques and futuristic UI elements to create a gaming
+                    environment that feels alive.
+
+
+                </p>
+
+                <p>We update our game list to keep up with the trends. New games are released every year. We make sure
+                    you're aware of whats new and whats trending. This helps gamers stay ahead.
+                </p>
+
+                <p>
+                    Tangoline INC is built for community thinking. Gaming is fun with others. Our platform encourages
+                    users to explore multiplayer games and online competitive experiences
+                </p>
+
+                <p>
+                    Security and simplicity are our priorities. We keep everything lightweight and easy to use. Our
+                    interface is designed so new users can understand everything quickly.
+
+
+                </p>
+
+                <p>
+                    Our design reflects gaming culture. Glowing effects, smooth transitions and interactive cards. Every
+                    section is crafted to match a gaming hub.
+                </p>
+
+                <p>
+                    We respect performance. Our website is fast-loading and optimized for SEO. Speed matters in gaming.
+                    We applied the same principle to our platform.
+                </p>
+
+                <p>At Tangoline INC we want to build one of the gaming hubs on the internet. A place where gamers don't
+                    just visit, but stay, explore and grow their passion
+                </p>
+
+                <p>In the future we plan to add game reviews, updates, esports news and community features. Our goal is
+                    to make Tangoline INC a complete gaming ecosystem.
+                </p>
+
+                <p>Thanks, for being part of this journey. Whether you're here to explore, play, learn or enjoy gaming.
+                    Tangoline INC welcomes you. Get ready to experience gaming like never before.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="games">
+
+        <h2>ALL GAMES</h2>
+
+        <div class="games">
+
+            <div class="card">
+                <a href="Pubg.html">
+                    <h3>PUBG Mobile</h3>
+                    <p>Mobile Battle Royale</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="pubg mobile lite.html">
+                    <h3>PUBG Mobile Lite</h3>
+                    <p>Lite Battle Royale</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="free fire max .html">
+                    <h3>Free Fire Max</h3>
+                    <p>Enhanced Fast Battles</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="free fire.html">
+                    <h3>Free Fire</h3>
+                    <p>Fast Paced Action</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Among us.html">
+                    <h3>Among Us</h3>
+                    <p>Multiplayer Mystery</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="clash of clans.html">
+                    <h3>Clash of Clans</h3>
+                    <p>Build & Conquer</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Clash Royale.html">
+                    <h3>Clash Royale</h3>
+                    <p>Strategy Battles</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="SUBWAY SURFERS.html">
+                    <h3>Subway Surfers</h3>
+                    <p>Endless Running Fun</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Temple Run.html">
+                    <h3>Temple Run</h3>
+                    <p>Adventure Runner</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Temple run 2.html">
+                    <h3>Temple Run 2</h3>
+                    <p>Epic Adventure Run</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="temple run brave.html">
+                    <h3>Temple Run Brave</h3>
+                    <p>Fantasy Running Game</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Candy crush SAGA.html">
+                    <h3>Candy Crush Saga</h3>
+                    <p>Puzzle Challenge</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Angry Birds.html">
+                    <h3>Angry Birds 2</h3>
+                    <p>Bird-Flinging Chaos</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="8 Ball Pool.html">
+                    <h3>8 Ball Pool</h3>
+                    <p>Online Billiards</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="MInecraft .html">
+                    <h3>Minecraft</h3>
+                    <p>Sandbox Creativity</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Roblox.html">
+                    <h3>Roblox</h3>
+                    <p>Create & Play Worlds</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="ASPHALT 9 .html">
+                    <h3>Asphalt 9</h3>
+                    <p>High-Speed Racing</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Hill Climb Racing.html">
+                    <h3>Hill Climb Racing 2</h3>
+                    <p>Physics Racing Fun</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="call of duty.html">
+                    <h3>Call of Duty Mobile</h3>
+                    <p>FPS Action Battles</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Pokemon GO.html">
+                    <h3>Pokemon GO</h3>
+                    <p>AR Adventure</p>
+                </a>
+            </div>
+            <!-- NEW UNIQUE GAMES -->
+
+            <div class="card">
+                <a href="GTA 5.html">
+                    <h3>GTA 5</h3>
+                    <p>Open World Crime Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Fortnite.html">
+                    <h3>Fortnite</h3>
+                    <p>Battle Royale Survival</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Valorant.html">
+                    <h3>Valorant</h3>
+                    <p>Tactical FPS Shooter</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="EA FC 26.html">
+                    <h3>EA FC 26</h3>
+                    <p>Realistic Football Game</p>
+                </a>
+            </div>
+
+
+            <div class="card">
+                <a href="Resident Evil 4.html">
+                    <h3>Resident Evil 4</h3>
+                    <p>Horror Survival Shooter</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="God Of War.html">
+                    <h3>God Of War</h3>
+                    <p>Mythology Action Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="The Last Of Us.html">
+                    <h3>The Last Of Us</h3>
+                    <p>Story Survival Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Cyberpunk 2077.html">
+                    <h3>Cyberpunk 2077</h3>
+                    <p>Futuristic Open World</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Red Dead Redemption 2.html">
+                    <h3>Red Dead Redemption 2</h3>
+                    <p>Wild West Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Spider Man 2.html">
+                    <h3>Spider-Man 2</h3>
+                    <p>Superhero Action Game</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Mortal Kombat 1.html">
+                    <h3>Mortal Kombat 1</h3>
+                    <p>Epic Fighting Battles</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Tekken 8.html">
+                    <h3>Tekken 8</h3>
+                    <p>Competitive Fighting Game</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="WWE 2K25.html">
+                    <h3>WWE 2K25</h3>
+                    <p>Wrestling Entertainment</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Far Cry 6.html">
+                    <h3>Far Cry 6</h3>
+                    <p>Action Shooter Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Assassin Creed Mirage.html">
+                    <h3>Assassin's Creed Mirage</h3>
+                    <p>Stealth Action Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Watch Dogs 2.html">
+                    <h3>Watch Dogs 2</h3>
+                    <p>Open World Hacking Game</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Forza Horizon 5.html">
+                    <h3>Forza Horizon 5</h3>
+                    <p>Open World Racing</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Apex Legends.html">
+                    <h3>Apex Legends</h3>
+                    <p>Hero Battle Royale</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="League Of Legends.html">
+                    <h3>League Of Legends</h3>
+                    <p>MOBA Strategy Battles</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Dota 2.html">
+                    <h3>Dota 2</h3>
+                    <p>Competitive MOBA Game</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Counter Strike 2.html">
+                    <h3>Counter Strike 2</h3>
+                    <p>Classic FPS Action</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Minecraft Dungeons.html">
+                    <h3>Minecraft Dungeons</h3>
+                    <p>Dungeon Adventure Game</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Genshin Impact.html">
+                    <h3>Genshin Impact</h3>
+                    <p>Anime Open World RPG</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Hogwarts Legacy.html">
+                    <h3>Hogwarts Legacy</h3>
+                    <p>Wizard Magic Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Silent Hill 2.html">
+                    <h3>Silent Hill 2</h3>
+                    <p>Psychological Horror Game</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Fall Guys.html">
+                    <h3>Fall Guys</h3>
+                    <p>Funny Multiplayer Chaos</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Rocket League.html">
+                    <h3>Rocket League</h3>
+                    <p>Football With Cars</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Elden Ring.html">
+                    <h3>Elden Ring</h3>
+                    <p>Fantasy RPG Adventure</p>
+                </a>
+            </div>
+
+            <div class="card">
+                <a href="Black Myth Wukong.html">
+                    <h3>Black Myth Wukong</h3>
+                    <p>Mythical Action RPG</p>
+                </a>
+            </div>
+
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        © 2026 Tangoline INC | All Games | All Platforms
+    </footer>
+
+    <!-- BOOTSTRAP JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SEARCH SCRIPT -->
+
+
+    <script>
+
+        const games = {
+
+            /* ================= BASIC GAMES ================= */
+
+            "pubg": "Pubg.html",
+            "pubg mobile": "Pubg.html",
+            "pubg mobile lite": "pubg mobile lite.html",
+
+            "free fire": "free fire.html",
+            "free fire max": "free fire max.html",
+
+            "among us": "Among us.html",
+
+            "clash of clans": "clash of clans.html",
+            "clash royale": "Clash Royale.html",
+
+            "subway surfers": "SUBWAY SURFERS.html",
+
+            "temple run": "Temple Run.html",
+            "temple run 2": "Temple run 2.html",
+
+            "candy crush": "Candy crush SAGA.html",
+            "candy crush saga": "Candy crush SAGA.html",
+
+            "angry birds": "Angry Birds 2.html",
+            "angry birds 2": "Angry Birds 2.html",
+
+            "8 ball pool": "8 Ball Pool.html",
+
+            "minecraft": "MInecraft .html",
+            "roblox": "Roblox.html",
+
+            "asphalt 9": "ASPHALT 9 .html",
+
+            "hill climb racing": "Hill Climb Racing.html",
+            "hill climb racing 2": "Hill Climb Racing.html",
+
+            "call of duty": "call of duty.html",
+            "cod": "call of duty.html",
+            "cod mobile": "call of duty.html",
+
+            "pokemon go": "Pokemon GO.html",
+
+            /* ================= AAA GAMES ================= */
+
+            "gta 5": "GTA 5.html",
+            "fortnite": "Fortnite.html",
+            "valorant": "Valorant.html",
+            "ea fc 26": "EA FC 26.html",
+            "resident evil 4": "Resident Evil 4.html",
+            "god of war": "God Of War.html",
+            "the last of us": "The Last Of Us.html",
+            "cyberpunk 2077": "Cyberpunk 2077.html",
+            "red dead redemption 2": "Red Dead Redemption 2.html",
+            "spider man 2": "Spider Man 2.html",
+            "mortal kombat 1": "Mortal Kombat 1.html",
+            "tekken 8": "Tekken 8.html",
+            "wwe 2k25": "WWE 2K25.html",
+            "far cry 6": "Far Cry 6.html",
+            "assassin creed mirage": "Assassin Creed Mirage.html",
+            "watch dogs 2": "Watch Dogs 2.html",
+            "forza horizon 5": "Forza Horizon 5.html",
+            "apex legends": "Apex Legends.html",
+            "league of legends": "League Of Legends.html",
+            "dota 2": "Dota 2.html",
+            "counter strike 2": "Counter Strike 2.html",
+            "minecraft dungeons": "Minecraft Dungeons.html",
+            "genshin impact": "Genshin Impact.html",
+            "hogwarts legacy": "Hogwarts Legacy.html",
+            "silent hill 2": "Silent Hill 2.html",
+            "fall guys": "Fall Guys.html",
+            "rocket league": "Rocket League.html",
+            "elden ring": "Elden Ring.html",
+            "black myth wukong": "Black Myth Wukong.html"
+
+        };
+
+
+        /* ================= SEARCH SYSTEM ================= */
+
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+
+        function searchGame() {
+
+            let userInput = searchInput.value.trim().toLowerCase();
+
+            if (userInput === "") {
+                alert("Please enter a game name.");
+                return;
+            }
+
+            if (games[userInput]) {
+                window.location.href = games[userInput];
+            } else {
+                alert("This game does not exist on the website.");
+            }
+        }
+
+        /* BUTTON CLICK */
+        searchBtn.addEventListener("click", searchGame);
+
+        /* ENTER KEY */
+        searchInput.addEventListener("keypress", function (e) {
+            if (e.key === "Enter") {
+                searchGame();
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Real Racing 3 | Tangoline INC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top, #0a0f2c, #02030a);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+            z-index: 1;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: #00f7ff;
+            text-shadow: 0 0 15px #00f7ff;
+        }
+
+        .section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            backdrop-filter: blur(8px);
+            transition: 0.4s;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px #00f7ff;
+        }
+
+        .section h2 {
+            color: #ff004f;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: block;
+            width: 250px;
+            margin: 50px auto;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: black;
+            text-decoration: none;
+            border-radius: 40px;
+            background: linear-gradient(45deg, #00f7ff, #ff004f);
+            box-shadow: 0 0 25px #00f7ff;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px #ff004f;
+        }
+
+        /* BACKGROUND PARTICLES */
+        #bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bg"></canvas>
+
+    <div class="hero">
+        <h1>Real Racing 3</h1>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>Real Racing 3 is a high-quality mobile racing simulator with real cars, tracks, and physics for immersive
+            driving experience.</p>
+    </div>
+
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Single Player Career</li>
+            <li>Multiplayer</li>
+            <li>Time Trial</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 6.0 or higher</li>
+            <li>Minimum 2GB RAM</li>
+            <li>1.5GB storage</li>
+        </ul>
+    </div>
+
+    <!-- Official Website Button -->
+    <a class="download-btn" href="https://www.ea.com/games/real-racing/real-racing-3" target="_blank">
+        Visit Official Website
+    </a>
+
+
+
+    <!-- 3D PARTICLE BACKGROUND -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+    <script>
+        const canvas = document.getElementById("bg");
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 50;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const count = 1500;
+        const positions = new Float32Array(count * 3);
+        for (let i = 0; i < count * 3; i++) {
+            positions[i] = (Math.random() - 0.5) * 300;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+        const material = new THREE.PointsMaterial({ color: 0x00f7ff, size: 0.6, transparent: true, opacity: 0.6 });
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        let mouseX = 0, mouseY = 0;
+        document.addEventListener("mousemove", e => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 15;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 15;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            particles.rotation.y += 0.0006;
+            particles.rotation.x += 0.0003;
+            camera.position.x += (mouseX - camera.position.x) * 0.03;
+            camera.position.y += (-mouseY - camera.position.y) * 0.03;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener("resize", () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Militia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+
+            background: #0a0a0a;
+        }
+
+        .canvas-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: #ff4444;
+            text-shadow: 0 0 20px #ff4444;
+        }
+
+        .section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 25px;
+            background: rgba(255, 68, 68, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            transition: 0.4s;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px #ff4444;
+        }
+
+        .section h2 {
+            color: #44ff44;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            display: block;
+            width: 250px;
+            margin: 50px auto;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: black;
+            text-decoration: none;
+            border-radius: 40px;
+            background: linear-gradient(45deg, #ff4444, #44ff44);
+            box-shadow: 0 0 25px #ff4444;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px #44ff44;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="bgCanvas" class="canvas-bg"></canvas>
+    <div class="hero">
+        <h1>Mini Militia</h1>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>Mini Militia is a 2D multiplayer shooting game where players engage in cartoonish, fast-paced battles with
+            customizable weapons.</p>
+    </div>
+
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Online Multiplayer</li>
+            <li>Practice Mode</li>
+            <li>Local WiFi Battle</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 5.0+</li>
+            <li>Minimum 1.5GB RAM</li>
+            <li>500MB storage</li>
+        </ul>
+    </div>
+
+    <a class="download-btn" href="https://www.minimilitia.mobi/" target="_blank">Download Now</a>
+
+    <script>
+        const canvas = document.getElementById('bgCanvas');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        for (let i = 0; i < 100; i++) { particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2, radius: 3 + Math.random() * 3 }); }
+        function animate() {
+            ctx.fillStyle = 'rgba(10,10,10,0.8)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#ff4444';
+                ctx.fill();
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    </script>
+</body>
+
+</html>

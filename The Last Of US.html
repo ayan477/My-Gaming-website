@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>The Last Of Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="icon" type="image/png" href="tangoline logo.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #050505;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.82),
+                    rgba(0, 0, 0, 0.92)),
+                url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: -3;
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left,
+                    rgba(0, 255, 140, 0.15),
+                    transparent 40%),
+                radial-gradient(circle at bottom right,
+                    rgba(255, 255, 255, 0.05),
+                    transparent 40%);
+            animation: move 12s infinite alternate;
+            z-index: -2;
+        }
+
+        @keyframes move {
+            100% {
+                transform: scale(1.05) rotate(2deg);
+            }
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+        }
+
+        .hero-box {
+            max-width: 750px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 10px 22px;
+            background: rgba(0, 255, 150, 0.12);
+            border: 1px solid rgba(0, 255, 150, 0.4);
+            border-radius: 50px;
+            color: #00ff9d;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: 95px;
+            line-height: 1;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: #00ff9d;
+            text-shadow: 0 0 20px rgba(0, 255, 157, 0.8);
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.9;
+            color: #d0d0d0;
+            max-width: 650px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-container {
+            width: 100%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 40px 20px 80px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card-box {
+            position: relative;
+            padding: 35px;
+            border-radius: 30px;
+            background: rgba(15, 15, 15, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            overflow: hidden;
+            transition: 0.5s;
+        }
+
+        .card-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(130deg,
+                    rgba(0, 255, 157, 0.15),
+                    transparent,
+                    rgba(255, 255, 255, 0.04));
+            opacity: 0;
+            transition: 0.5s;
+        }
+
+        .card-box:hover::before {
+            opacity: 1;
+        }
+
+        .card-box:hover {
+            transform: translateY(-12px);
+            border-color: rgba(0, 255, 157, 0.4);
+            box-shadow: 0 0 40px rgba(0, 255, 157, 0.2);
+        }
+
+        .card-box h2 {
+            font-size: 34px;
+            margin-bottom: 18px;
+            color: #00ff9d;
+        }
+
+        .card-box p {
+            color: #d4d4d4;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        .card-box ul {
+            padding-left: 20px;
+        }
+
+        .card-box li {
+            margin-bottom: 12px;
+            color: #ececec;
+            font-size: 17px;
+        }
+
+        /* BUTTON */
+
+        .download-area {
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: black;
+            background: #00ff9d;
+            padding: 18px 50px;
+            font-size: 22px;
+            font-weight: 700;
+            border-radius: 60px;
+            transition: 0.4s;
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.45);
+        }
+
+        .download-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 55px rgba(0, 255, 157, 0.9);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 992px) {
+            .hero h1 {
+                font-size: 70px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding-top: 120px;
+                padding-bottom: 80px;
+            }
+
+            .hero h1 {
+                font-size: 52px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .card-box {
+                padding: 28px;
+            }
+        }
+
+        @media(max-width: 480px) {
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 15px;
+            }
+
+            .tag {
+                font-size: 13px;
+            }
+
+            .card-box h2 {
+                font-size: 26px;
+            }
+
+            .card-box p,
+            .card-box li {
+                font-size: 15px;
+            }
+
+            .download-btn {
+                width: 100%;
+                font-size: 18px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg"></div>
+    <div class="overlay"></div>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-box">
+
+            <div class="tag">
+                SURVIVE THE APOCALYPSE
+            </div>
+
+            <h1>
+                THE LAST <span>OF US</span>
+            </h1>
+
+            <p>
+                Explore a haunting post-apocalyptic world filled with danger,
+                emotion, survival, and unforgettable storytelling. Join Joel
+                and Ellie on a brutal journey across a ruined America where
+                every decision can mean life or death.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTENT -->
+
+    <div class="main-container">
+
+        <div class="grid">
+
+            <div class="card-box">
+                <h2>About The Game</h2>
+
+                <p>
+                    The Last Of Us is an action-adventure survival game known
+                    for its emotional narrative, realistic characters, and
+                    cinematic gameplay. Players fight infected creatures and
+                    hostile survivors while exploring abandoned cities and
+                    dangerous environments.
+                </p>
+            </div>
+
+            <div class="card-box">
+                <h2>Top Features</h2>
+
+                <ul>
+                    <li>Immersive story-driven gameplay</li>
+                    <li>Stealth and survival combat</li>
+                    <li>Beautiful next-gen visuals</li>
+                    <li>Dynamic weather and environments</li>
+                    <li>Intense emotional character moments</li>
+                </ul>
+            </div>
+
+            <div class="card-box">
+                <h2>Gameplay Modes</h2>
+
+                <ul>
+                    <li>Story Campaign</li>
+                    <li>Exploration Missions</li>
+                    <li>Stealth Survival Challenges</li>
+                    <li>Combat Encounters</li>
+                </ul>
+            </div>
+
+            <div class="card-box">
+                <h2>PC Requirements</h2>
+
+                <ul>
+                    <li>OS: Windows 10 / 11</li>
+                    <li>RAM: 16GB recommended</li>
+                    <li>Processor: Intel Core i7</li>
+                    <li>GPU: RTX 2060 or better</li>
+                    <li>Storage: 100GB free space</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- DOWNLOAD BUTTON -->
+
+        <div class="download-area">
+
+            <a class="download-btn" href="https://store.steampowered.com/app/1888930/The_Last_of_Us_Part_I/"
+                target="_blank">
+
+                Download Now
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Among Us</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            background: #05050a;
+
+        }
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.12), transparent 40%),
+                radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.08), transparent 45%),
+                radial-gradient(#ffffff 1px, transparent 1px);
+            background-size: 3px 3px, 4px 4px, 60px 60px;
+            animation: spaceMove 30s linear infinite;
+            z-index: -2;
+        }
+
+        @keyframes spaceMove {
+            to {
+                background-position: 0 0, 0 0, 600px 600px;
+            }
+        }
+
+        .planet {
+            position: fixed;
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ff3b3b, #8b0000);
+            top: 15%;
+            right: -60px;
+            filter: blur(1px);
+            opacity: 0.8;
+            animation: planetFloat 14s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes planetFloat {
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            color: #ff3b3b;
+            text-shadow:
+                0 0 20px #ff3b3b,
+                0 0 60px rgba(255, 0, 0, 0.6);
+        }
+
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            transition: 0.4s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 35px rgba(255, 59, 59, 0.5);
+        }
+
+        .section h2 {
+            color: #ff6666;
+            margin-bottom: 12px;
+            text-shadow: 0 0 10px #ff3b3b;
+        }
+
+        .section ul {
+            padding-left: 20px;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .role {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 59, 59, 0.3);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .role h3 {
+            color: #ff3b3b;
+            margin-bottom: 6px;
+        }
+
+        .download-btn {
+            display: block;
+            width: 260px;
+            margin: 60px auto;
+            padding: 16px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #ff3b3b, #ff9999);
+            box-shadow:
+                0 0 30px rgba(255, 59, 59, 0.8),
+                0 0 60px rgba(255, 59, 59, 0.5);
+            transition: 0.3s ease;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.08);
+            box-shadow:
+                0 0 45px rgba(255, 59, 59, 1),
+                0 0 90px rgba(255, 59, 59, 0.7);
+        }
+
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 44px
+            }
+
+            .section {
+                margin: 25px 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg"></div>
+    <div class="planet"></div>
+
+    <div class="hero">
+        <h1>AMONG US</h1>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Among Us is a multiplayer social deduction game where players
+            complete tasks inside a spaceship while trying to
+            identify the impostor — or secretly become one.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Why This Game is Special</h2>
+        <ul>
+            <li>Fun and suspense-filled gameplay</li>
+            <li>Mind games, lies, and strategy</li>
+            <li>Best experience with friends</li>
+            <li>Simple graphics, highly addictive</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Player Roles</h2>
+        <div class="roles">
+            <div class="role">
+                <h3>Crewmate</h3>
+                <p>Complete tasks and find the impostor.</p>
+            </div>
+            <div class="role">
+                <h3>Impostor</h3>
+                <p>Sabotage the ship and eliminate everyone secretly.</p>
+            </div>
+            <div class="role">
+                <h3>Ghost</h3>
+                <p>Continue tasks even after death.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Online Multiplayer</li>
+            <li>Local Wi-Fi</li>
+            <li>Private Rooms</li>
+            <li>Custom Rules and Settings</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 6.0 or higher</li>
+            <li>1GB RAM minimum</li>
+            <li>250MB free storage</li>
+            <li>Internet connection for online play</li>
+        </ul>
+    </div>
+
+    <a class="download-btn" href="https://play.google.com/store/apps/details?id=com.innersloth.spacemafia"
+        target="_blank">
+        Download Now
+    </a>
+
+
+</body>
+
+</html>

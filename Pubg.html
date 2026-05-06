@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PUBG Mobile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            background: #02040f;
+            overflow-x: hidden;
+        }
+
+        /* ANIMATED GRID BACKGROUND */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(#00f7ff22 1px, transparent 1px),
+                linear-gradient(90deg, #00f7ff22 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 15s linear infinite;
+            z-index: -2;
+        }
+
+        @keyframes gridMove {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 600px 600px;
+            }
+        }
+
+
+        .orb {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #00f7ff55, transparent 60%);
+            filter: blur(40px);
+            animation: float 10s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+
+        .orb.one {
+            top: 10%;
+            left: 5%;
+        }
+
+        .orb.two {
+            bottom: 10%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-80px);
+            }
+        }
+
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px 50px;
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            color: #00f7ff;
+            text-shadow: 0 0 30px #00f7ff;
+        }
+
+
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            border: 1px solid rgba(0, 247, 255, .3);
+            backdrop-filter: blur(12px);
+            transition: .4s;
+        }
+
+        .section:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 0 40px #00f7ff88;
+        }
+
+        .section h2 {
+            color: #00f7ff;
+            margin-bottom: 12px;
+        }
+
+
+        .download {
+            display: block;
+            width: 260px;
+            margin: 60px auto;
+            padding: 16px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            border-radius: 50px;
+            color: black;
+            background: linear-gradient(45deg, #00f7ff, #ff004f);
+            text-decoration: none;
+            box-shadow: 0 0 25px #00f7ff;
+            transition: .3s;
+        }
+
+        .download:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px #ff004f;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <div class="hero">
+        <h1>PUBG Mobile</h1>
+    </div>
+
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>PUBG Mobile is a battle royale game where 100 players land on an island and fight until the last survivor
+            wins.</p>
+    </div>
+
+    <div class="section">
+        <h2>Why PUBG Mobile?</h2>
+        <ul>
+            <li>Realistic gun mechanics</li>
+            <li>Multiplayer squad gameplay</li>
+            <li>Large open maps</li>
+            <li>Competitive ranked system</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Game Modes</h2>
+        <ul>
+            <li>Classic Battle Royale</li>
+            <li>Arena Mode</li>
+            <li>Ranked Matches</li>
+            <li>Zombie & Event Modes</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 8.0+</li>
+            <li>3GB RAM recommended</li>
+            <li>3GB free storage</li>
+        </ul>
+    </div>
+
+    <a class="download" href="https://play.google.com/store/apps/details?id=com.tencent.ig" target="_blank">
+        Download PUBG Mobile
+    </a>
+
+</body>
+
+</html>

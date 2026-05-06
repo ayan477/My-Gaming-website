@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Plants vs Zombies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" type="tangoline logo" href="tangoline logo.png">
+
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            background: linear-gradient(135deg, #0f9b0f, #000000);
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            color: #7cff00;
+            text-shadow: 0 0 25px #7cff00;
+        }
+
+        /* SECTION */
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 28px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 18px;
+            border: 1px solid rgba(124, 255, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 35px rgba(124, 255, 0, 0.6);
+        }
+
+        .section h2 {
+            color: #7cff00;
+            margin-bottom: 12px;
+        }
+
+        .section ul {
+            padding-left: 20px;
+        }
+
+        .section li {
+            margin: 8px 0;
+        }
+
+        /* PLANTS GRID */
+        .plants {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .plant {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(124, 255, 0, 0.3);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .plant h3 {
+            color: #aaff00;
+            margin-bottom: 8px;
+        }
+
+        /* DOWNLOAD BUTTON */
+        .download-btn {
+            display: block;
+            width: 280px;
+            margin: 60px auto;
+            padding: 16px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            color: black;
+            text-decoration: none;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #7cff00, #aaff00);
+            box-shadow: 0 0 25px rgba(124, 255, 0, 0.6);
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.08);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:600px) {
+            .hero h1 {
+                font-size: 42px
+            }
+
+            .section {
+                margin: 25px 15px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>PLANTS VS ZOMBIES</h1>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+        <h2>About the Game</h2>
+        <p>
+            Plants vs Zombies is a fun and addictive tower-defense game where
+            you use powerful plants to stop waves of zombies from invading your home.
+            Strategy and quick thinking are the keys to survival.
+        </p>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section">
+        <h2>Game Features</h2>
+        <ul>
+            <li>Unique plants with special abilities</li>
+            <li>Different types of challenging zombies</li>
+            <li>Multiple adventure levels</li>
+            <li>Fun and strategic gameplay</li>
+            <li>Colorful cartoon graphics</li>
+        </ul>
+    </div>
+
+    <!-- POPULAR PLANTS -->
+    <div class="section">
+        <h2>Popular Plants</h2>
+        <div class="plants">
+            <div class="plant">
+                <h3>Peashooter</h3>
+                <p>Shoots peas to attack zombies.</p>
+            </div>
+            <div class="plant">
+                <h3>Sunflower</h3>
+                <p>Produces sun for planting more defenses.</p>
+            </div>
+            <div class="plant">
+                <h3>Wall-nut</h3>
+                <p>Blocks zombies and protects other plants.</p>
+            </div>
+            <div class="plant">
+                <h3>Cherry Bomb</h3>
+                <p>Explodes and destroys nearby zombies instantly.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REQUIREMENTS -->
+    <div class="section">
+        <h2>Device Requirements</h2>
+        <ul>
+            <li>Android 5.0 or higher</li>
+            <li>2GB RAM recommended</li>
+            <li>500MB free storage</li>
+        </ul>
+    </div>
+
+    <!-- DOWNLOAD -->
+    <a class="download-btn" href="https://play.google.com/store/apps/details?id=com.ea.game.pvzfree_row"
+        target="_blank">
+        Download Now
+    </a>
+
+</body>
+
+</html>
